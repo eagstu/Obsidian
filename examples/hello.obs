@@ -1,0 +1,10 @@
+print("Ola, Obsidian!\n")
+
+let nome = "mundo"
+print("ola, " + nome + "\n")
+
+let x = 10
+let y = 3
+print("soma: " + str(x + y) + "\n")
+print("divisao int: " + str(x / y) + "\n")
+print("divisao float: " + str(x / 3.0) + "\n")

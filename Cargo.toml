@@ -1,0 +1,17 @@
+[package]
+name = "obsidian"
+version = "0.1.0-beta"
+edition = "2021"
+description = "Obsidian language: fast core in C, CLI in Rust"
+license = "MIT"
+
+[lib]
+name = "obsidian"
+path = "src/lib.rs"
+
+[[bin]]
+name = "obsidian"
+path = "src/main.rs"
+
+[build-dependencies]
+cc = "1"

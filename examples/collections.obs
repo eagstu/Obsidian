@@ -1,0 +1,31 @@
+let nums = range(1, 11)
+print(nums)
+print("\n")
+
+let dobros = map(nums, fn(n) { return n * 2 })
+print("dobros somados: " + str(sum(dobros)) + "\n")
+
+let pares = filter(nums, fn(n) { return n % 2 == 0 })
+print("qtd pares: " + str(len(pares)) + "\n")
+
+let total = reduce(nums, fn(a, b) { return a + b }, 0)
+print("total: " + str(total) + "\n")
+
+let ordenado = sort([5, 3, 9, 1, 4])
+print("ordenado: " + str(ordenado[0]) + " " + str(ordenado[4]) + "\n")
+
+let pessoa = { nome: "EAG", ano: 2026 }
+print(pessoa.nome + " desde " + str(pessoa["ano"]) + "\n")
+print(keys(pessoa))
+print("\n")
+
+let frase = "obsidian e rapida"
+let partes = split(frase, " ")
+print("palavras: " + str(len(partes)) + "\n")
+print(contains(frase, "rapida"))
+print("\n")
+
+print(pop(push([1, 2, 3], 4)))
+print(" " + str(max(1, 42, 7)) + " " + str(min([8, 2, 6])) + " " + str(abs(-99)) + " " + str(num("77")))
+print(" " + type(frase) + " " + type(nums) + " " + type(frase))
+print("\n")
