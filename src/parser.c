@@ -1,6 +1,7 @@
 #include "obsidian.h"
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 
 typedef struct {
     const Token *toks;
@@ -90,7 +91,7 @@ static Node *parse_map_literal(Parser *p) {
     return m;
 }
 
-static Node *parse_fn_body(Parser *p, Node *fn, int line) {
+static Node *parse_fn_body(Parser *p, Node *fn) {
     expect(p, TOK_LPAREN, "'('");
     while (!check(p, TOK_RPAREN)) {
         node_add(fn, expect_ident(p));
@@ -125,7 +126,7 @@ static Node *parse_primary(Parser *p) {
         case TOK_FN: {
             p->pos++;
             Node *fn = node_new(ND_FN, t->line);
-            return parse_fn_body(p, fn, t->line);
+            return parse_fn_body(p, fn);
         }
         case TOK_TRUE:  { p->pos++; return node_new(ND_TRUE, t->line); }
         case TOK_FALSE: { p->pos++; return node_new(ND_FALSE, t->line); }
@@ -256,7 +257,7 @@ Node *declaration(Parser *p) {
         Node *fn = node_new(ND_FN, prev_line(p));
         Node *name = expect_ident(p);
         fn->str = name->str;
-        return parse_fn_body(p, fn, fn->line);
+        return parse_fn_body(p, fn);
     }
 
     if (match(p, TOK_IF)) {
