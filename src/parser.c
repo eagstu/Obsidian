@@ -220,6 +220,25 @@ static int bin_prec(TokKind k) {
     }
 }
 
+static const char *op_text(TokKind k) {
+    switch (k) {
+        case TOK_EQ:      return "==";
+        case TOK_NEQ:     return "!=";
+        case TOK_LT:      return "<";
+        case TOK_LE:      return "<=";
+        case TOK_GT:      return ">";
+        case TOK_GE:      return ">=";
+        case TOK_PLUS:    return "+";
+        case TOK_MINUS:   return "-";
+        case TOK_STAR:    return "*";
+        case TOK_SLASH:   return "/";
+        case TOK_PERCENT: return "%";
+        case TOK_ANDAND:  return "&&";
+        case TOK_OROR:    return "||";
+        default:          return "?";
+    }
+}
+
 static Node *expression(Parser *p) {
     Node *lhs = parse_unary(p);
     for (;;) {
@@ -229,12 +248,7 @@ static Node *expression(Parser *p) {
         Node *rhs = parse_unary(p);
         Node *n = node_new(op->kind == TOK_ANDAND ? ND_AND :
                            op->kind == TOK_OROR ? ND_OR : ND_BINARY, op->line);
-        n->str = op->kind == TOK_ANDAND ? "&&" :
-                 op->kind == TOK_OROR ? "||" :
-                 op->kind == TOK_EQ ? "==" :
-                 op->kind == TOK_NEQ ? "!=" :
-                 op->kind == TOK_LE ? "<=" :
-                 op->kind == TOK_GE ? ">=" : op->text;
+        n->str = (char *)op_text(op->kind);
         node_add(n, lhs);
         node_add(n, rhs);
         lhs = n;
